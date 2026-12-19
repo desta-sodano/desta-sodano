@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Desta Sodano Sheiso | Numerical Analysis and Computational Fluid Dynamics</title>
+<meta name="description" content="Dr. Desta Sodano Sheiso is an Assistant Professor in the Department of Mathematics at Wolkite University, Ethiopia. Research in numerical analysis, computational fluid dynamics and scientific computing.">
+<meta name="author" content="Desta Sodano Sheiso">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314304a'/%3E%3Cpath d='M5 26 C7 8 12 6 27 6' fill='none' stroke='%23f2b441' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f8fa;
+  --surface:#ffffff;
+  --ink:#14304a;
+  --text:#25384a;
+  --muted:#5d6f80;
+  --rule:#d5dde5;
+  --accent:#0b6e8a;
+  --mark:#c9871a;
+  --serif:"Newsreader", Georgia, "Times New Roman", serif;
+  --sans:"Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0f1c29;
+    --surface:#15263a;
+    --ink:#e8eef4;
+    --text:#c6d2dd;
+    --muted:#92a3b3;
+    --rule:#294057;
+    --accent:#5bc0de;
+    --mark:#f2b441;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--paper);color:var(--text);
+  font-family:var(--sans);font-size:1.0625rem;line-height:1.65;
+}
+a{color:var(--accent);text-underline-offset:.18em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px;border-radius:2px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:10;
+  background:color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:600;font-size:1.15rem;color:var(--ink);text-decoration:none}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1.25rem;flex-wrap:wrap}
+nav a{color:var(--text);text-decoration:none;font-weight:500;font-size:.98rem;padding:.25rem 0;border-bottom:2px solid transparent}
+nav a:hover{border-bottom-color:var(--mark);color:var(--ink)}
+
+/* hero */
+.hero{padding:4rem 0 3rem;border-bottom:1px solid var(--rule)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:3rem;align-items:center}
+.hero h1{
+  font-family:var(--serif);font-weight:600;color:var(--ink);
+  font-size:clamp(2.4rem,5.2vw,3.9rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 1rem;
+}
+.hero .role{font-size:1.2rem;color:var(--ink);margin:0 0 .35rem;font-weight:500}
+.hero .org{color:var(--muted);margin:0 0 1.5rem}
+.hero .lede{max-width:34rem;margin:0 0 1.75rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:.65rem 1.1rem;border-radius:4px;font-weight:600;text-decoration:none;
+  border:1.5px solid var(--ink);color:var(--ink);background:transparent;
+}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+figure.plot{margin:0}
+figure.plot svg{width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--rule);border-radius:6px}
+figure.plot figcaption{font-size:.9rem;color:var(--muted);margin-top:.6rem;max-width:36rem}
+
+/* sections */
+section{padding:3.5rem 0;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+h2{font-family:var(--serif);font-weight:600;color:var(--ink);font-size:1.9rem;line-height:1.2;margin:0 0 1.5rem;letter-spacing:-.01em}
+h3{font-family:var(--serif);font-weight:600;color:var(--ink);font-size:1.2rem;margin:0 0 .5rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:2rem 3rem}
+.prose{max-width:44rem}
+ul.plain{margin:0;padding-left:1.1rem}
+ul.plain li{margin:.3rem 0}
+
+dl.timeline{margin:0;display:grid;grid-template-columns:9.5rem 1fr;gap:.2rem 2rem}
+dl.timeline dt{color:var(--muted);font-weight:500}
+dl.timeline dd{margin:0 0 1.5rem}
+dl.timeline dd strong{color:var(--ink);font-weight:600}
+dl.timeline dd .sub{display:block;color:var(--muted);font-size:.98rem}
+
+ol.pubs{margin:0;padding:0;list-style:none;counter-reset:p}
+ol.pubs li{position:relative;padding:0 0 1.25rem 0;margin:0 0 1.25rem;border-bottom:1px solid var(--rule);max-width:48rem}
+ol.pubs li:last-child{border-bottom:0}
+ol.pubs .title{color:var(--ink);font-weight:600;display:block}
+ol.pubs .venue{color:var(--text)}
+ol.pubs .doi{display:inline-block;margin-top:.25rem;font-size:.95rem}
+
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem 2rem;list-style:none;margin:0;padding:0}
+.links a{font-weight:500}
+
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;border-top:1px solid var(--rule)}
+
+@media (max-width: 52rem){
+  .hero{padding:2.5rem 0 2rem}
+  .hero .wrap{grid-template-columns:1fr;gap:2rem}
+  dl.timeline{grid-template-columns:1fr}
+  dl.timeline dd{margin-bottom:1.25rem}
+  dl.timeline dt{margin-top:.25rem}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">Desta Sodano Sheiso</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Dr. Desta Sodano Sheiso</h1>
+      <p class="role">Assistant Professor of Mathematics</p>
+      <p class="org">Department of Mathematics, Wolkite University, Ethiopia</p>
+      <p class="lede">I work on numerical analysis, computational fluid dynamics and applied mathematics, from layer-adapted finite element methods to multiphase reactor simulation and physics-informed neural networks.</p>
+      <div class="btns">
+        <a class="btn primary" href="#publications">Read my publications</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <figure class="plot">
+      <svg id="layerPlot" viewBox="0 0 560 340" role="img" aria-labelledby="plotTitle plotDesc">
+        <title id="plotTitle">Boundary layer solution on a Shishkin mesh</title>
+        <desc id="plotDesc">A curve that rises steeply near the left edge and then flattens. Mesh points are packed closely inside the steep region and spread out where the curve is flat.</desc>
+      </svg>
+      <figcaption>A singularly perturbed problem has a thin boundary layer where the solution changes sharply. A Shishkin mesh places half of its points inside that layer so the method stays accurate.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div class="prose">
+      <p>Dr. Desta Sodano Sheiso is an Assistant Professor and faculty member in the Department of Mathematics at Wolkite University. His research lies at the intersection of numerical analysis, computational fluid dynamics (CFD) and applied mathematics.</p>
+      <p>He completed his Ph.D. at the Indian Institute of Technology Guwahati, where his thesis covered CFD simulations of hydrodynamics and bio-aviation fuel model compound production in multiphase reactors.</p>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <h2>Research interests</h2>
+    <div class="cols">
+      <div>
+        <h3>Numerical analysis</h3>
+        <ul class="plain">
+          <li>Numerical methods for singularly perturbed differential equations</li>
+          <li>Finite difference, finite element and finite volume methods</li>
+          <li>Discontinuous Galerkin and weak Galerkin methods</li>
+          <li>Layer-adapted meshes: Bakhvalov, Shishkin and exponentially graded</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Computational modelling</h3>
+        <ul class="plain">
+          <li>Computational fluid dynamics</li>
+          <li>Multiphase flow and reaction engineering</li>
+          <li>Mathematical modelling and scientific computing</li>
+          <li>Optimization and sustainable energy systems</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Scientific machine learning</h3>
+        <ul class="plain">
+          <li>AI-based numerical methods for ODEs and PDEs</li>
+          <li>Physics-informed neural networks (PINNs)</li>
+          <li>Machine learning for scientific computing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <dl class="timeline">
+      <dt>2021 – 2026</dt>
+      <dd>
+        <strong>Ph.D., Mathematics</strong>
+        <span class="sub">Indian Institute of Technology Guwahati, Assam, India</span>
+        Thesis: “CFD Simulations of Hydrodynamics and Bio-Aviation Fuel Model Compound Production in Multiphase Reactors.” Supervisor: Prof. Nanda Kishore.
+      </dd>
+
+      <dt>2013 – 2015</dt>
+      <dd>
+        <strong>M.Sc., Mathematics</strong>
+        <span class="sub">Haramaya University, Ethiopia</span>
+        Thesis: <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=gwPReDsAAAAJ&amp;citation_for_view=gwPReDsAAAAJ:eI34FqJmdUoC">Comparative Study of Weak Galerkin and Discontinuous Galerkin Finite Element Methods</a>. Supervisor: Dr. Sileshi Demie.
+      </dd>
+
+      <dt>2008 – 2010</dt>
+      <dd>
+        <strong>B.Sc., Mathematics</strong>
+        <span class="sub">Arba Minch University, Ethiopia</span>
+      </dd>
+    </dl>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap">
+    <h2>Publications</h2>
+    <ol class="pubs" reversed>
+      <li>
+        <span class="title">Hydrodynamics of Gas–Liquid–Solid Three-Phase Systems in Ebullated Beds and Fluidized Beds using Computational Fluid Dynamics</span>
+        <span class="venue">D. S. Sheiso and N. Kishore. <em>International Journal of Fluid Engineering</em>, 3, 013901 (2026).</span><br>
+        <a class="doi" href="https://doi.org/10.1063/5.0260438">doi:10.1063/5.0260438</a>
+      </li>
+      <li>
+        <span class="title">Numerical Study on Sustainable-aviation Fuel Model Compound Production in Ebullated and Fluidized Bed Reactors</span>
+        <span class="venue">D. S. Sheiso and N. Kishore. <em>ACS Sustainable Resource Management</em>, 2026, 3(6), 1858–1874.</span><br>
+        <a class="doi" href="https://doi.org/10.1021/acssusresmgt.6c00050">doi:10.1021/acssusresmgt.6c00050</a>
+      </li>
+      <li>
+        <span class="title">Richardson Extrapolation Technique for Singularly Perturbed Parabolic Convection-Diffusion Problems With a Discontinuous Initial Condition</span>
+        <span class="venue">D. S. Sheiso. <em>Asian Journal of Pure and Applied Mathematics</em>, 6(1), 132–155 (2024).</span><br>
+        <a class="doi" href="https://jofmath.com/index.php/AJPAM/article/view/153">Article page</a>
+      </li>
+      <li>
+        <span class="title">Euler’s Method for Solving Logistic Growth Model Using MATLAB</span>
+        <span class="venue">D. S. Sheiso and M. A. Mohye. <em>International Journal of Systems Science and Applied Mathematics</em>, 7(3), 60–65 (2022).</span><br>
+        <a class="doi" href="https://doi.org/10.11648/j.ijssam.20220703.13">doi:10.11648/j.ijssam.20220703.13</a>
+      </li>
+      <li>
+        <span class="title">Approximation of Functions Using Fourier Series and Its Application to the Solution of Partial Differential Equations</span>
+        <span class="venue">D. S. Sheiso. <em>Science Journal of Applied Mathematics and Statistics</em>, 10(4), 57–84 (2022).</span><br>
+        <a class="doi" href="http://dx.doi.org/10.2139/ssrn.4775015">doi:10.2139/ssrn.4775015</a>
+      </li>
+      <li>
+        <span class="title">Comparative Study of Weak Galerkin and Discontinuous Galerkin Finite Element Methods</span>
+        <span class="venue">D. S. Sheiso. <em>International Journal of Systems Science and Applied Mathematics</em>, 7(2), 23–38 (2022).</span><br>
+        <a class="doi" href="https://doi.org/10.11648/j.ijssam.20220702.11">doi:10.11648/j.ijssam.20220702.11</a>
+      </li>
+      <li>
+        <span class="title">Comparison of the Coupled Solution of the Species, Mass, Momentum, and Energy Conservation Equations by Unstructured FVM, FDM, and FEM</span>
+        <span class="venue">D. S. Sheiso and S. A. Kuchibhotla. <em>International Journal of Applied Mathematics and Theoretical Physics</em>, 8(3), 52–57 (2022).</span><br>
+        <a class="doi" href="https://doi.org/10.11648/j.ijamtp.20220803.11">doi:10.11648/j.ijamtp.20220803.11</a>
+      </li>
+    </ol>
+
+    <h3 style="margin-top:2rem">Academic profiles</h3>
+    <ul class="links">
+      <li><a href="https://orcid.org/0000-0002-1393-5054">ORCID</a></li>
+      <li><a href="https://scholar.google.com/citations?user=gwPReDsAAAAJ&amp;hl=en">Google Scholar</a></li>
+      <li><a href="https://www.researchgate.net/profile/Desta-Sodano-Sheiso">ResearchGate</a></li>
+      <li><a href="https://www.semanticscholar.org/author/Desta-Sodano/2296846600">Semantic Scholar</a></li>
+      <li><a href="https://researchid.co/desta_sodano">ResearcherID</a></li>
+      <li><a href="https://www.linkedin.com/in/desta-sodano-862542214/">LinkedIn</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="teaching">
+  <div class="wrap">
+    <h2>Experience and teaching</h2>
+    <dl class="timeline">
+      <dt>2026 – present</dt>
+      <dd><strong>Assistant Professor</strong><span class="sub">Wolkite University, Ethiopia</span></dd>
+
+      <dt>2018 – 2026</dt>
+      <dd><strong>Lecturer</strong><span class="sub">Wolkite University, Ethiopia</span></dd>
+
+      <dt>2016 – 2018</dt>
+      <dd><strong>Lecturer</strong><span class="sub">Mizan-Tepi University, Ethiopia</span></dd>
+    </dl>
+
+    <div class="cols" style="margin-top:1rem">
+      <div>
+        <h3>Undergraduate courses taught</h3>
+        <ul class="plain">
+          <li>Applied Mathematics I and II</li>
+          <li>Calculus I and II</li>
+          <li>Numerical Analysis I and II</li>
+          <li>Mathematics for Natural Sciences</li>
+        </ul>
+      </div>
+      <div>
+        <h3>NPTEL course support, IIT Guwahati (July–December 2025)</h3>
+        <ul class="plain">
+          <li>Transport Phenomena of Non-Newtonian Fluids</li>
+          <li>Unit Operations of Mechanical Operations</li>
+          <li>Organic Chemical Technology</li>
+        </ul>
+        <p style="margin:.75rem 0 0;color:var(--muted)">Duties included preparing slides, assignments and solutions, uploading weekly content to the NPTEL portal, and transcribing lecture videos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div class="prose">
+      <p>Department of Mathematics<br>College of Natural and Computational Sciences<br>Wolkite University, Wolkite, Ethiopia</p>
+      <p>
+        Email: <a href="mailto:destasodano2010@gmail.com">destasodano2010@gmail.com</a><br>
+        Institutional email: <a href="mailto:desta.sodano@wku.edu.et">desta.sodano@wku.edu.et</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    &copy; <span id="yr">2026</span> Desta Sodano Sheiso. Department of Mathematics, Wolkite University.
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Boundary-layer plot: u(x) = (1 - exp(-x/eps)) * (1 - 0.35 x), Shishkin mesh with N intervals
+  var svg = document.getElementById('layerPlot');
+  if(!svg) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var W = 560, H = 340, L = 44, R = 20, T = 28, B = 58;
+  var pw = W - L - R, ph = H - T - B;
+  var eps = 0.045, N = 24;
+  var tau = Math.min(0.5, 2 * eps * Math.log(N));
+
+  function u(x){ return (1 - Math.exp(-x / eps)) * (1 - 0.35 * x); }
+  function X(x){ return L + x * pw; }
+  function Y(v){ return T + ph - v * ph; }
+  function el(name, attrs, parent){
+    var e = document.createElementNS(NS, name);
+    for(var k in attrs){ e.setAttribute(k, attrs[k]); }
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  var css = getComputedStyle(document.documentElement);
+  function c(name){ return css.getPropertyValue(name).trim(); }
+
+  // axes
+  el('line', {x1:L, y1:Y(0), x2:W-R, y2:Y(0), stroke:c('--muted'), 'stroke-width':1.2});
+  el('line', {x1:L, y1:T, x2:L, y2:Y(0), stroke:c('--muted'), 'stroke-width':1.2});
+
+  // layer region
+  el('rect', {x:X(0), y:T, width:X(tau)-X(0), height:ph, fill:c('--mark'), opacity:0.14});
+  var lab = el('text', {x:X(tau)+8, y:T+14, fill:c('--muted'), 'font-size':13, 'font-family':'Hanken Grotesk, sans-serif'});
+  lab.textContent = 'boundary layer';
+
+  // curve
+  var d = '';
+  for(var i = 0; i <= 400; i++){
+    var x = i / 400;
+    d += (i ? 'L' : 'M') + X(x).toFixed(2) + ' ' + Y(u(x)).toFixed(2);
+  }
+  el('path', {d:d, fill:'none', stroke:c('--accent'), 'stroke-width':3, 'stroke-linecap':'round', 'stroke-linejoin':'round'});
+
+  // mesh: N/2 intervals in [0,tau], N/2 in [tau,1]
+  var pts = [];
+  for(var j = 0; j <= N/2; j++){ pts.push(tau * j / (N/2)); }
+  for(var k = 1; k <= N/2; k++){ pts.push(tau + (1 - tau) * k / (N/2)); }
+  pts.forEach(function(x){
+    el('line', {x1:X(x), y1:Y(0), x2:X(x), y2:Y(0)+10, stroke:c('--ink'), 'stroke-width':1.4});
+    el('circle', {cx:X(x), cy:Y(u(x)), r:3.2, fill:c('--mark'), stroke:c('--surface'), 'stroke-width':1});
+  });
+
+  // axis labels
+  var xl = el('text', {x:X(0.5), y:H-14, fill:c('--muted'), 'font-size':13, 'text-anchor':'middle', 'font-family':'Hanken Grotesk, sans-serif'});
+  xl.textContent = 'mesh points along x';
+  var yl = el('text', {x:L+8, y:T-8, fill:c('--muted'), 'font-size':13, 'font-family':'Hanken Grotesk, sans-serif'});
+  yl.textContent = 'u(x)';
+})();
+</script>
+</body>
+</html>
